@@ -7,7 +7,7 @@ library(psych)
 auto <- read.csv("C:/Users/Krisha/OneDrive/Desktop/auto_Info.csv")
 
 # DATA VALIDATION AND CLEANING
-# Initial data inspection
+
 str(auto)
 summary(auto)
 colnames(auto)
@@ -57,7 +57,7 @@ print(summary_stats)
 
 
 
-#TASK 3..................
+#..................................................................................
 
 
 # Price Analysis with Enhanced Visualization
@@ -125,7 +125,7 @@ plot_price_stats <- function(data) {
   return(p)
 }
 
-# Calculate and print basic stats (optional - now handled in the function)
+# Calculate and print basic stats 
 price_mean <- mean(auto$price, na.rm = TRUE)
 price_median <- median(auto$price, na.rm = TRUE)
 price_sd <- sd(auto$price, na.rm = TRUE)
@@ -268,7 +268,7 @@ plot_horsepower_stats <- function(data) {
              hjust = 1.1, 
              vjust = 1.1, 
              size = 4) +
-    # Labels and titles
+   
     labs(
       title = "Distribution of Horsepower",
       subtitle = "With mean (blue) and median (green) reference lines",
@@ -332,7 +332,7 @@ plot_curb_weight_stats <- function(data) {
              hjust = 1.1, 
              vjust = 1.1, 
              size = 4) +
-    # Labels and titles
+   
     labs(
       title = "Distribution of Curb Weight",
       subtitle = "With mean (blue) and median (green) reference lines",
@@ -359,7 +359,7 @@ print(curb_weight_plot)
 
 
 
-#TASK 4.......................
+#..................................................................
 
 library(car)
 library(ggplot2)
@@ -410,9 +410,9 @@ ggboxplot(auto, x = "vehicle_type", y = "price",
 
 
 
-#TASK 5...............
+#...............................................................................
 
-# Load necessary libraries
+
 library(ggplot2)
 library(dplyr)
 library(car)
@@ -441,12 +441,12 @@ cat("\nUsing", method, "correlation due to non-normal distributions\n\n")
 
 # 3. Individual Correlation Analysis and Plots
 
-# Function to create individual plots with correlation results
+
 create_plot <- function(data, x_var, y_var = "price") {
   # Calculate correlation with exact=FALSE to handle ties
   cor_result <- cor.test(data[[x_var]], data[[y_var]], 
                          method = method,
-                         exact = FALSE)  # This handles ties
+                         exact = FALSE)  
   
   # Create plot
   p <- ggplot(data, aes_string(x = x_var, y = y_var)) +
